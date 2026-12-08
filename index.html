@@ -7,8 +7,8 @@
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
+  gtag('config', 'G-BLX559KGEY');
 </script>
-gtag('config', 'G—BLX559KGEY');
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -4043,7 +4043,7 @@ gtag('config', 'G—BLX559KGEY');
     function irFoto(id, i) { let p = findProduto(id); if (!p) return; fotoIndex[p.id] = i; renderGrid(); aplicarFiltros(); }
     function addDoCard(id, btn) { let p = findProduto(id); if (!p) return; let pv = precoComVariacao(p); adicionarCarrinho(nomeComVariacao(p), p.imagens[0] || p.emoji, pv, fmt(pv), btn, p.id); }
     function toggleFav(e, id) { e.stopPropagation(); let p = findProduto(id); if (!p) return; let btn = e.currentTarget; const jaFav = isFavoritoProd(p); if (jaFav) { btn.classList.remove('ativo'); listaFavoritos = listaFavoritos.filter(f => !((f.produtoId !== undefined && f.produtoId !== null && String(f.produtoId) === String(p.id)) || (!f.produtoId && (f.nome === p.nome || f.nome.startsWith(p.nome + ' - '))))); } else { btn.classList.add('ativo'); let pvFav = precoComVariacao(p); listaFavoritos.push({ nome: nomeComVariacao(p), foto: p.imagens[0] || p.emoji, precoTexto: fmt(pvFav), preco: pvFav, produtoId: p.id }); } atualizarFavoritos(); }
-    function abrirDetalhes(id) { let p = findProduto(id); if (!p) return; detAtual = p; detFoto = 0; detQtd = 1; detAba = 'descricao'; renderDetalhes(); document.getElementById('modal-produto').classList.add('aberto'); const sc = document.querySelector('.det-scroll'); if (sc) sc.scrollTop = 0; }
+    function abrirDetalhes(id) { let p = findProduto(id); if (!p) return; if (window.registrarEventoMC) registrarEventoMC('ver_produto', p.nome); detAtual = p; detFoto = 0; detQtd = 1; detAba = 'descricao'; renderDetalhes(); document.getElementById('modal-produto').classList.add('aberto'); const sc = document.querySelector('.det-scroll'); if (sc) sc.scrollTop = 0; }
     function fecharDetalhes() { document.getElementById('modal-produto').classList.remove('aberto'); }
     function avaliarProduto() { if (!detAtual) return; const msg = encodeURIComponent('Olá MC Pet Delivery! Quero avaliar o produto: ' + detAtual.nome + ' - Minha nota: '); window.open('https://wa.me/554792710396?text=' + msg, '_blank', 'noopener,noreferrer'); }
     document.getElementById('modal-produto').addEventListener('click', e => { if (e.target.id === 'modal-produto') fecharDetalhes(); });
@@ -4714,6 +4714,7 @@ gtag('config', 'G—BLX559KGEY');
       }
     }
     function adicionarCarrinho(nome, foto, preco, precoTexto, botao, produtoId, quantidade = 1) {
+      if (window.registrarEventoMC) registrarEventoMC('add_carrinho', nome);
       const pid = produtoId || produtoIdDeNome(nome);
       const qtdAdd = Math.max(1, Number(quantidade) || 1);
       const achado = carrinhoItens.find(p => p.nome === nome);
@@ -4767,6 +4768,7 @@ gtag('config', 'G—BLX559KGEY');
 
     function abrirPagamento() {
       if (calcQtd() === 0) { alert('Carrinho vazio! Adicione um produto primeiro.'); return; }
+      if (window.registrarEventoMC) registrarEventoMC('iniciar_checkout', 'Checkout');
       sincronizarPrecosCarrinho();
       if (usuarioLogado) {
         const campoNome = document.getElementById('ent-nome');
@@ -5221,6 +5223,7 @@ gtag('config', 'G—BLX559KGEY');
       const itensWhats = carrinhoItens.map(p => `- ${p.qtd}x ${p.nome} (${fmt(p.preco * p.qtd)})`).join('\n');
       const txtWhats = encodeURIComponent(`Olá MC Pet Delivery! Fiz o pedido #${num}\n\nCliente: ${nome}\nWhatsApp: ${whats}\nEndereço: ${endCompleto}\nReferência: ${ref}${pet ? '\nPet: ' + pet : ''}\n\nItens:\n${itensWhats}\n\nSubtotal: ${fmt(sub)}\nEntrega: ${freteTexto}\nTotal: ${fmt(total)}\nPagamento: ${formaPag}${infoCartaoWhats}\nStatus pagamento: ${statusPagamentoInicial}`);
       document.getElementById('btn-whats-pedido').href = 'https://wa.me/' + WHATS_OFICIAL + '?text=' + txtWhats;
+      if (window.registrarEventoMC) registrarEventoMC('compra_concluida', fmt(total));
       document.getElementById('pag-form').style.display = 'none';
       document.getElementById('pag-confirm').style.display = 'block';
       carrinhoItens = [];
@@ -5449,6 +5452,55 @@ gtag('config', 'G—BLX559KGEY');
     carregarProdutosDoSupabase();
     carregarAvaliacoesLoja();
   </script>
+<script>
+  (function () {
+    // 1. Identificador único do visitante (salvo no navegador)
+    let visitorId = localStorage.getItem('mc_visitor_id');
+    if (!visitorId) {
+      visitorId = 'vis_' + Math.random().toString(36).substring(2, 10);
+      localStorage.setItem('mc_visitor_id', visitorId);
+    }
+
+    // 2. Detectar origem do tráfego
+    function detectarOrigem() {
+      const ref = document.referrer.toLowerCase();
+      const params = new URLSearchParams(window.location.search);
+      const utm = (params.get('utm_source') || '').toLowerCase();
+
+      if (utm.includes('insta') || ref.includes('instagram.com')) return 'Instagram';
+      if (utm.includes('whats') || ref.includes('whatsapp.com') || ref.includes('wa.me')) return 'WhatsApp';
+      if (utm.includes('google') || ref.includes('google.')) return 'Google Orgânico';
+      if (ref === '') return 'Direto';
+      return 'Outros';
+    }
+
+    // 3. Detectar dispositivo
+    const dispositivo = /Mobi|Android|iPhone|iPad/i.test(navigator.userAgent) ? 'Mobile' : 'Desktop';
+    const origem = detectarOrigem();
+
+    // 4. Função global para registrar qualquer evento no Supabase
+    window.registrarEventoMC = async function (evento, detalhe = '') {
+      try {
+        const client = (typeof supabaseClient !== 'undefined' ? supabaseClient : null) || window.supabaseClient;
+        if (!client || typeof client.from !== 'function') return;
+
+        await client.from('analytics_eventos').insert([{
+          visitor_id: visitorId,
+          evento: evento,
+          origem: origem,
+          dispositivo: dispositivo,
+          detalhe: detalhe
+        }]);
+      } catch (e) {
+        console.warn('Erro analytics:', e);
+      }
+    };
+
+    // Registra a visita automaticamente ao abrir o site
+    window.registrarEventoMC('visita', 'Vitrine');
+  })();
+</script>
+
 </body>
 
 
