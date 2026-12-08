@@ -3371,30 +3371,14 @@
         nome: 'Água Verde - Casa do Matt',
         bairroPublico: 'Bairro Água Verde, Blumenau',
         lat: -26.9125,
-        lon: -49.0928,
-        enderecoGeo: {
-          rua: 'Rua Frei Estanislau Schaette',
-          numero: '55',
-          bairro: 'Água Verde',
-          cidade: 'Blumenau',
-          uf: 'SC',
-          cep: '89037001'
-        }
+        lon: -49.0928
       },
       fortaleza: {
         chave: 'fortaleza',
         nome: 'Fortaleza - Casa do Cleiton',
         bairroPublico: 'Bairro Fortaleza, Blumenau',
         lat: -26.8902,
-        lon: -49.0575,
-        enderecoGeo: {
-          rua: 'Rua Conde de São Simão',
-          numero: '256',
-          bairro: 'Fortaleza',
-          cidade: 'Blumenau',
-          uf: 'SC',
-          cep: '89057241'
-        }
+        lon: -49.0575
       }
     };
 
@@ -3887,7 +3871,7 @@
         for (const nomeTabela of ['Produtos', 'produtos']) {
           const res = await supabaseClient
             .from(nomeTabela)
-            .select('*')
+            .select('id, created_at, nome, preco, estoque, animal, categoria, cat, tag, marca, tipo, idade, porte, emoji, imagens, variacoes, descricao, ficha, nota, avaliacao_total, ativo, pesos_disponiveis, imagem_url, beneficios, volumes_disponiveis, tamanhos_disponiveis')
             .eq('ativo', true)
             .order('id', { ascending: true });
           if (!res.error) {
