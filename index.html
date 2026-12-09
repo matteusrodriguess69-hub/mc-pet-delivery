@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N69DB52J"></script>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-BLX559KGEY"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -3458,19 +3458,7 @@
       return carrinhoItens.map(i => `${i.nome}:${i.qtd}`).sort().join('|');
     }
 
-    async function carregarEstoqueLotesSite() {
-      try {
-        const { data, error } = await supabaseClient
-          .from('estoque')
-          .select('produto, quantidade, ponto_estoque')
-          .gt('quantidade', 0);
-        if (!error && Array.isArray(data)) {
-          estoqueLotesSite = data;
-        }
-      } catch (e) {
-        console.warn('Aviso ao consultar estoque por ponto:', e);
-      }
-    }
+    
 
     function saldoItemNoPontoSite(nomeItem, pontoNome) {
       const alvo = normalizarNomeEstoqueSite(nomeItem);
@@ -3689,7 +3677,7 @@
           cep
         );
 
-        await carregarEstoqueLotesSite();
+        
         pontoOrigemAtual = definirPontoSaidaCarrinho(coordDestino);
         await garantirCoordenadasPonto(pontoOrigemAtual);
         ultimoHashCarrinhoFrete = gerarHashCarrinhoFrete();
@@ -4104,7 +4092,7 @@
         return `<div style="opacity:0.45;cursor:default;flex-direction:column;gap:2px;font-size:10px;font-weight:700;color:#888;text-align:center" title="Sem foto (${labels[i]})">📷<span>${labels[i]}</span></div>`;
       }).join('')}</div></div>
   <div class="det-info"><span class="tag">${escHTMLStore(p.tag)}</span><h2>${escHTMLStore(p.nome)}</h2><div class="det-head-row">${estrelasHTML(p)}<a class="det-link-desc" onclick="irParaDescricao(event)">Descrição completa ↓</a></div><div class="preco" style="font-size:24px">${fmt(precoComVariacao(p))}</div>
-  ${variacoes.length > 1 ? `<div class="variacao-label">${getLabelVariacao(p)}</div><div class="variacao-box">${variacoes.map((v, i) => `<button class="variacao-btn ${i === (variacaoSelecionada[p.id] || 0) ? 'ativo' : ''}" onclick="variacaoSelecionada['${pidStr}']=${i};renderDetalhes();renderGrid();aplicarFiltros()">${escHTMLStore(v.rotulo)}<span class="variacao-preco">${fmt(+(p.preco * v.mult).toFixed(2))}</span></button>`).join('')}</div>` : ''}
+  ${variacoes.length > 1 ? `<div class="variacao-label">${getLabelVariacao(p)}</div><div class="variacao-box">${variacoes.map((v, i) => `<button class="variacao-btn ${i === (variacaoSelecionada[p.id] || 0) ? 'ativo' : ''}" onclick="variacaoSelecionada['${pidStr}']=${i};renderDetalhes();renderGrid();aplicarFiltros()">${escHTMLStore(v.rotulo)}<span class="variacao-preco">${fmt(precoVariacaoItem(p, v))}</span></button>`).join('')}</div>` : ''}
   <div class="det-tabs" id="det-abas" role="tablist" aria-label="Informações do produto">
     <button type="button" role="tab" aria-selected="${detAba === 'descricao'}" class="det-tab ${detAba === 'descricao' ? 'ativo' : ''}" onclick="detAba='descricao';renderDetalhes();document.querySelector('.det-scroll').scrollTop=0">Descrição</button>
     <button type="button" role="tab" aria-selected="${detAba === 'especificacoes'}" class="det-tab ${detAba === 'especificacoes' ? 'ativo' : ''}" onclick="detAba='especificacoes';renderDetalhes();document.querySelector('.det-scroll').scrollTop=0">Especificações</button>
