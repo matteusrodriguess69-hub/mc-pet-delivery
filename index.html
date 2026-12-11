@@ -18,6 +18,15 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Rações, petiscos, areias e higiene para cães e gatos com entrega rápida em Blumenau, Indaial e Timbó - SC. Peça online na MC Pet Delivery!">
+<link rel="icon" type="image/png" href="pata.png">
+<link rel="apple-touch-icon" href="pata.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="MC Pet Delivery">
+<meta property="og:title" content="MC Pet Delivery | Tudo para seu pet">
+<meta property="og:description" content="Entrega rápida de rações, petiscos e acessórios para cães e gatos em Blumenau, Indaial e Timbó - SC. Frete grátis acima de R$ 300!">
+<meta property="og:image" content="https://mc-pet-delivery.matteus-rodriguess69.workers.dev/pata.png">
   <title>MC Pet Delivery | Tudo para seu pet</title>
   <link rel="preconnect" href="https://gzfxfumkfmrykyztfwtk.supabase.co" crossorigin>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -1072,6 +1081,39 @@
 
     .btn:hover {
       background: #ff6a00
+    }
+
+    .btn:disabled,
+    .btn.esgotado {
+      background: #cbd5e1;
+      color: #475569;
+      cursor: not-allowed;
+      box-shadow: none
+    }
+
+    .btn.esgotado:hover {
+      background: #cbd5e1
+    }
+
+    .badge-esgotado {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: #e11d48;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 900;
+      padding: 4px 8px;
+      border-radius: 999px;
+      z-index: 5;
+      letter-spacing: .04em
+    }
+
+    .estoque-baixo {
+      font-size: 11px;
+      font-weight: 800;
+      color: #c2410c;
+      margin: -4px 0 8px
     }
 
     .btn.add {
@@ -2810,7 +2852,7 @@
 
 <body>
   <header class="header-topo">
-    <div class="logo-container"><img src="pata.png" alt="MC Pet Delivery" class="icone-pata"
+    <div class="logo-container" id="logo-home" role="button" tabindex="0" title="Voltar ao início" onclick="voltarInicio()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();voltarInicio();}"><img src="pata.png" alt="MC Pet Delivery" class="icone-pata"
         onerror="this.style.display='none'">
       <div class="logo-stack"><span class="logo-main">MC <span class="logo-haus">PET</span></span><span
           class="logo-sub">DELIVERY</span></div>
@@ -3112,11 +3154,11 @@
               <path
                 d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.7.8-.9 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.4-3c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.1-.3 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z" />
             </svg></a></div>
-        <p style="margin-top:12px"><a onclick="abrirPolitica()"
+        <p style="margin-top:12px"><a href="#politica" onclick="event.preventDefault();abrirPolitica()"
             style="color:#ff6a00;font-weight:900;cursor:pointer;font-size:13px">Política de Privacidade</a></p>
       </div>
     </div>
-    <div class="rodape-bottom">© 2026 MC Pet Delivery - Todos os direitos reservados • <a onclick="abrirPolitica()"
+    <div class="rodape-bottom">© 2026 MC Pet Delivery - Todos os direitos reservados • <a href="#politica" onclick="event.preventDefault();abrirPolitica()"
         style="color:#ff6a00;font-weight:800;cursor:pointer">Política de Privacidade</a> • Adequado à LGPD (Lei nº
       13.709/2018)</div>
   </footer>
@@ -3135,7 +3177,7 @@
   <div class="modal-pag" id="modal-politica">
     <div class="pag-box" style="max-width:560px">
       <h3>🔒 Política de Privacidade - MC Pet Delivery</h3>
-      <p>Blumenau, Indaial e Timbó - SC • Última atualização: Novembro/2026 • LGPD - Lei nº 13.709/2018</p>
+      <p>Blumenau, Indaial e Timbó - SC • Última atualização: Dezembro/2026 • LGPD - Lei nº 13.709/2018</p>
       <div class="politica-text">
         <p>A MC Pet Delivery respeita sua privacidade. Esta política explica de forma simples o que coletamos, por que
           coletamos e quais são seus direitos.</p>
@@ -3157,16 +3199,16 @@
             Delivery para processar seu pedido.</li>
           <li>❌ <b>Não enviamos spam.</b> Só entramos em contato sobre seu pedido ou quando você pedir atendimento.</li>
         </ul>
-        <h4>3. Cookies e armazenamento local</h4>
-        <p>Usamos cookies e armazenamento local (localStorage) apenas para salvar seu carrinho, seus favoritos e sua
-          preferência de cookies. Você pode limpar esses dados a qualquer momento no seu navegador.</p>
+        <h4>3. Cookies, armazenamento local e métricas</h4>
+        <p>Usamos cookies e armazenamento local (localStorage) para salvar seu carrinho, seus favoritos e sua
+          preferência de cookies. Também utilizamos ferramentas de análise de navegação (como Google Analytics, Microsoft Clarity e métricas internas de acesso) para entender quais produtos são mais procurados e melhorar a loja. Você pode limpar ou bloquear cookies a qualquer momento nas configurações do seu navegador.</p>
         <h4>4. Seus direitos (LGPD)</h4>
         <p>Você pode a qualquer momento pedir para <b>ver, corrigir ou excluir</b> seus dados. É só chamar a gente no
           WhatsApp da loja e a gente resolve.</p>
         <div class="destaque">📲 <b>Para excluir ou alterar seus dados:</b><br>Chame no WhatsApp: <b>(47)
             9271-0396</b><br>Mande: <i>"Quero excluir / alterar meus dados"</i> e pronto.</div>
-        <h4>5. Segurança</h4>
-        <p>Seus dados ficam salvos apenas no seu aparelho (carrinho) e no WhatsApp para atendimento do pedido. Não
+        <h4>5. Armazenamento e Segurança</h4>
+        <p>Os dados do seu pedido e cadastro são armazenados em servidor seguro em nuvem com controle de acesso restrito à equipe da MC Pet Delivery, exclusivamente para processar entregas e atendimento via WhatsApp. Não
           deixamos seus dados expostos no site.</p>
         <p style="font-size:12px;color:#999;margin-top:14px">Ao marcar o aceite no checkout, você autoriza o uso dos
           seus dados apenas para processar este pedido, conforme esta política e a LGPD.</p>
@@ -3187,7 +3229,7 @@
         <p>Entregas em Blumenau, Indaial e Timbó. Preencha a entrega e escolha o pagamento.</p>
         <span class="label-campo">Dados de Entrega *</span>
         <input class="campo-conta" id="ent-nome" placeholder="Nome Completo *">
-        <input class="campo-conta" id="ent-whats" placeholder="WhatsApp com DDD - ex: 47999999999 *">
+        <input type="tel" inputmode="numeric" class="campo-conta" id="ent-whats" placeholder="WhatsApp com DDD - ex: (47) 99999-9999 *" maxlength="15" oninput="mascaraWhats(this)">
         <div class="cep-box">
           <input type="tel" class="campo-conta" id="cep" placeholder="Digite seu CEP *" maxlength="9"
             oninput="mascaraCep(this)" onblur="calcular()">
@@ -3368,14 +3410,14 @@
     const PONTOS_SAIDA = {
       agua_verde: {
         chave: 'agua_verde',
-        nome: 'Água Verde - Casa do Matt',
+        nome: 'Água Verde (Mateus)',
         bairroPublico: 'Bairro Água Verde, Blumenau',
         lat: -26.9125,
         lon: -49.0928
       },
       fortaleza: {
         chave: 'fortaleza',
-        nome: 'Fortaleza - Casa do Cleiton',
+        nome: 'Fortaleza (Cleiton)',
         bairroPublico: 'Bairro Fortaleza, Blumenau',
         lat: -26.8902,
         lon: -49.0575
@@ -3536,6 +3578,20 @@
       return CIDADES_ATENDIDAS.includes(normalizarCidade(nomeCidade));
     }
 
+    function mascaraWhats(input) {
+      let v = input.value.replace(/\D/g, '').slice(0, 11);
+      if (v.length > 10) {
+        v = v.replace(/^(\d{2})(\d{5})(\d{4})$/, '($1) $2-$3');
+      } else if (v.length > 6) {
+        v = v.replace(/^(\d{2})(\d{4})(\d{0,4})$/, '($1) $2-$3');
+      } else if (v.length > 2) {
+        v = v.replace(/^(\d{2})(\d{0,5})$/, '($1) $2');
+      } else if (v.length > 0) {
+        v = v.replace(/^(\d{0,2})$/, '($1');
+      }
+      input.value = v;
+    }
+
     function mascaraCep(input) {
       let v = input.value.replace(/\D/g, '');
       if (v.length > 5) v = v.slice(0, 5) + '-' + v.slice(5, 8);
@@ -3636,7 +3692,7 @@
         return;
       }
 
-      resDiv.textContent = 'Consultando CEP e traçando rota pelas ruas...';
+      resDiv.textContent = 'Calculando entrega para seu CEP...';
       try {
         const viaCepResp = await fetch(`https://viacep.com.br/ws/${cep}/json/`);
         const dados = await viaCepResp.json();
@@ -3689,14 +3745,14 @@
             tempoEstimadoMin = rotaOsrm.minutos;
             modoCalculoRota = 'osrm';
             freteCalculadoBase = calcularValorFretePorDistancia(distanciaAtualKm);
-            resDiv.textContent = `✅ ${dados.localidade}/${dados.uf} • Saída ${pontoOrigemAtual.bairroPublico}: ${distanciaAtualKm.toFixed(1).replace('.', ',')} km (~${tempoEstimadoMin} min)`;
+            resDiv.textContent = `✅ Entrega disponível para ${dados.localidade}/${dados.uf} • Frete: ${calcTotal() >= LIMITE_FRETE_GRATIS ? 'GRÁTIS' : fmt(freteCalculadoBase)}`;
           } else {
             // Contingência caso o OSRM esteja temporariamente indisponível
             const distReta = calcularDistanciaHaversine(pontoOrigemAtual.lat, pontoOrigemAtual.lon, coordDestino.lat, coordDestino.lon);
             distanciaAtualKm = Math.max(0.5, Number((distReta * 1.25).toFixed(1)));
             modoCalculoRota = 'estimado';
             freteCalculadoBase = calcularValorFretePorDistancia(distanciaAtualKm);
-            resDiv.textContent = `✅ ${dados.localidade}/${dados.uf} • Saída ${pontoOrigemAtual.bairroPublico}: ${distanciaAtualKm.toFixed(1).replace('.', ',')} km`;
+            resDiv.textContent = `✅ Entrega disponível para ${dados.localidade}/${dados.uf} • Frete: ${calcTotal() >= LIMITE_FRETE_GRATIS ? 'GRÁTIS' : fmt(freteCalculadoBase)}`;
           }
 
           if (!manterFoco) {
@@ -3800,7 +3856,8 @@
         tag: row.tag || `${row.animal === 'gato' ? 'GATOS' : 'CÃES'} • ${categoria.toUpperCase()}`,
         emoji: emojiPadrao,
         preco: Number(row.preco) || 0,
-        nota: Number(row.nota) || 5.0,
+        estoque: (row.estoque === null || row.estoque === undefined || row.estoque === '') ? null : Math.max(0, Number(row.estoque) || 0),
+        nota: (Number(row.avaliacaoTotal || row.avaliacao_total) || 0) > 0 ? (Number(row.nota) || 5.0) : 0,
         avaliacaoTotal: Number(row.avaliacaoTotal || row.avaliacao_total) || 0,
         imagens: imagens,
         descricao: row.descricao || '',
@@ -3986,6 +4043,7 @@
     let detAtual = null, detFoto = 0, detQtd = 1, detAba = 'descricao';
     function estrelasHTML(p) {
       const nota = p.nota || 0; const total = p.avaliacaoTotal || 0;
+      if (total === 0) return `<div class="estrelas sem-avaliacao">Sem avaliações ainda</div>`;
       let s = '';
       for (let i = 1; i <= 5; i++) { s += i <= Math.round(nota) ? '★' : '☆'; }
       return `<div class="estrelas"><span class="stars">${s}</span><span><b style="color:#111">${nota.toFixed(1).replace('.', ',')}</b> (${total} avaliações)</span></div>`;
@@ -4000,15 +4058,25 @@
         const pidStr = escHTMLStore(String(p.id));
         let idx = fotoIndex[p.id] || 0;
         let fav = isFavoritoProd(p) ? 'ativo' : '';
-        const noCarrinho = carrinhoItens.some(c => (c.produtoId !== undefined && c.produtoId !== null && String(c.produtoId) === String(p.id)) || (!c.produtoId && (c.nome === p.nome || c.nome.startsWith(p.nome + ' - '))));
+        const esgotado = p.estoque !== null && p.estoque <= 0;
+        const qtdNoCarrinho = carrinhoItens
+          .filter(c => (c.produtoId !== undefined && c.produtoId !== null && String(c.produtoId) === String(p.id)) || (!c.produtoId && (c.nome === p.nome || c.nome.startsWith(p.nome + ' - '))))
+          .reduce((s, c) => s + (Number(c.qtd) || 0), 0);
+        const btnHtml = esgotado
+          ? `<button class="btn esgotado" disabled>ESGOTADO</button>`
+          : `<button class="btn ${qtdNoCarrinho > 0 ? 'add' : ''}" onclick="event.stopPropagation();addDoCard('${pidStr}',this)">${qtdNoCarrinho > 0 ? `ADICIONADO (${qtdNoCarrinho}) ✓` : 'COMPRAR'}</button>`;
+        const avisoEstoque = (!esgotado && p.estoque !== null && p.estoque <= 3)
+          ? `<div class="estoque-baixo">Últimas ${p.estoque} unidade(s)</div>`
+          : '';
         return `<div class="card" data-cat="${escHTMLStore(p.cat)}" data-id="${pidStr}" data-animal="${escHTMLStore(p.animal || '')}" data-categoria="${escHTMLStore(p.categoria || '')}" data-marca="${escHTMLStore(p.marca || '')}" data-tipo="${escHTMLStore(p.tipo || '')}" data-idade="${escHTMLStore(p.idade || '')}" data-porte="${escHTMLStore(p.porte || '')}">
+    ${esgotado ? '<span class="badge-esgotado">ESGOTADO</span>' : ''}
     <button class="fav-btn ${fav}" aria-label="Favoritar" onclick="event.stopPropagation();toggleFav(event,'${pidStr}')">${PAW}</button>
     <div class="foto" onclick="abrirDetalhes('${pidStr}')">${midiaHTML(p.imagens[idx], p.emoji)}
       ${p.imagens.length > 1 ? `<button class="card-arrow prev" onclick="event.stopPropagation();trocarFoto('${pidStr}',-1)">❮</button>
       <button class="card-arrow next" onclick="event.stopPropagation();trocarFoto('${pidStr}',1)">❯</button>
       <div class="card-dots">${p.imagens.map((_, i) => `<i class="${i === idx ? 'ativo' : ''}" onclick="event.stopPropagation();irFoto('${pidStr}',${i})"></i>`).join('')}</div>` : ''}
     </div>
-    <span class="tag">${escHTMLStore(p.tag)}</span><h4 onclick="abrirDetalhes('${pidStr}')">${escHTMLStore(p.nome)}</h4>${estrelasHTML(p)}${getVariacoes(p).length > 1 ? `<div class="variacao-card">${getVariacoes(p).map((v, i) => `<button class="${i === (variacaoSelecionada[p.id] || 0) ? 'ativo' : ''}" onclick="event.stopPropagation();variacaoSelecionada['${pidStr}']=${i};renderGrid();aplicarFiltros();">${escHTMLStore(v.rotulo)}</button>`).join('')}</div>` : ''}<div class="preco">${fmt(precoComVariacao(p))}</div><button class="btn ${noCarrinho ? 'add' : ''}" onclick="event.stopPropagation();addDoCard('${pidStr}',this)">${noCarrinho ? 'ADICIONADO ✓' : 'COMPRAR'}</button></div>`;
+    <span class="tag">${escHTMLStore(p.tag)}</span><h4 onclick="abrirDetalhes('${pidStr}')">${escHTMLStore(p.nome)}</h4>${estrelasHTML(p)}${getVariacoes(p).length > 1 ? `<div class="variacao-card">${getVariacoes(p).map((v, i) => `<button class="${i === (variacaoSelecionada[p.id] || 0) ? 'ativo' : ''}" onclick="event.stopPropagation();variacaoSelecionada['${pidStr}']=${i};renderGrid();aplicarFiltros();">${escHTMLStore(v.rotulo)}</button>`).join('')}</div>` : ''}<div class="preco">${fmt(precoComVariacao(p))}</div>${avisoEstoque}${btnHtml}</div>`;
       }).join('');
     }
     function trocarFoto(id, dir) { let p = findProduto(id); if (!p || !p.imagens.length) return; fotoIndex[p.id] = ((fotoIndex[p.id] || 0) + dir + p.imagens.length) % p.imagens.length; renderGrid(); aplicarFiltros(); }
@@ -4112,8 +4180,8 @@
   </div>`}
   </div></div>
   <div class="det-footer">
-  <div class="det-qtd"><span style="font-size:13px;font-weight:800">Quantidade:</span><button onclick="detQtd=Math.max(1,detQtd-1);renderDetalhes()">−</button><b>${detQtd}</b><button onclick="detQtd++;renderDetalhes()">+</button><span style="font-size:13px;color:#666">Total: <b style="color:#111">${fmt(precoComVariacao(p) * detQtd)}</b></span></div>
-  <button class="btn-pag" style="background:#111" onclick="addDetalhes()">🛒 Adicionar ao Carrinho - ${fmt(precoComVariacao(p) * detQtd)}</button>
+  ${(p.estoque !== null && p.estoque <= 0) ? '' : `<div class="det-qtd"><span style="font-size:13px;font-weight:800">Quantidade:</span><button onclick="detQtd=Math.max(1,detQtd-1);renderDetalhes()">−</button><b>${detQtd}</b><button onclick="detQtd=Math.min(${p.estoque !== null ? p.estoque : 999},detQtd+1);renderDetalhes()">+</button><span style="font-size:13px;color:#666">Total: <b style="color:#111">${fmt(precoComVariacao(p) * detQtd)}</b></span></div>`}
+  ${(p.estoque !== null && p.estoque <= 0) ? `<button class="btn-pag" style="background:#cbd5e1;color:#475569;cursor:not-allowed" disabled>Produto Esgotado</button>` : `<button class="btn-pag" style="background:#111" onclick="addDetalhes()">🛒 Adicionar ao Carrinho - ${fmt(precoComVariacao(p) * detQtd)}</button>`}
   <button class="btn-fechar" onclick="fecharDetalhes()">Continuar Comprando</button></div>`;
     }
     function irParaDescricao(e) { if (e) e.preventDefault(); detAba = 'descricao'; renderDetalhes(); setTimeout(() => { const el = document.getElementById('det-abas'); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40); }
@@ -4153,7 +4221,7 @@
       box.classList.remove('zoom-ativo');
       if (img) img.style.transformOrigin = 'center center';
     }
-    function addDetalhes() { let p = detAtual; if (!p) return; let pv = precoComVariacao(p); adicionarCarrinho(nomeComVariacao(p), p.imagens[0] || p.emoji, pv, fmt(pv), null, p.id, detQtd); fecharDetalhes(); alert('Adicionado ao carrinho: ' + detQtd + 'x ' + nomeComVariacao(p)); }
+    function addDetalhes() { let p = detAtual; if (!p) return; let pv = precoComVariacao(p); if (adicionarCarrinho(nomeComVariacao(p), p.imagens[0] || p.emoji, pv, fmt(pv), null, p.id, detQtd) !== false) { fecharDetalhes(); alert('Adicionado ao carrinho: ' + detQtd + 'x ' + nomeComVariacao(p)); } }
     function abrirPolitica() { document.getElementById('modal-politica').classList.add('aberto'); }
     function fecharPolitica() { document.getElementById('modal-politica').classList.remove('aberto'); }
     function aceitarCookies() { try { localStorage.setItem('mcpet_lgpd_cookies', 'aceito'); localStorage.setItem('mcpet_lgpd_data', new Date().toISOString()); } catch (e) { } document.getElementById('cookie-banner').classList.remove('show'); }
@@ -4599,8 +4667,29 @@
       document.getElementById('vazio').style.display = deveMostrarVazio ? 'block' : 'none';
       const contador = document.getElementById('contador-resultados'); if (contador) contador.textContent = visiveis + ' resultado(s) encontrado(s)' + (subAtual ? ' • ' + tituloNavegacao() : '');
       const res = document.getElementById('resultado');
-      if (res) res.style.display = 'none';
+      if (res) {
+        if (termoAtual) {
+          document.getElementById('qtd-result').textContent = visiveis;
+          document.getElementById('termo-result').textContent = termoAtual;
+          res.style.display = 'block';
+        } else {
+          res.style.display = 'none';
+        }
+      }
     }
+    function voltarInicio() {
+      catAtual = 'todos';
+      animalAtual = 'todos';
+      subAtual = null;
+      termoAtual = '';
+      buscaFeita = false;
+      filtrosLaterais = { marca: [], tipo: [], idade: [], porte: [], peso: [], volume: [], tamanho: [] };
+      const campo = document.getElementById('campo-busca');
+      if (campo) campo.value = '';
+      aplicarFiltros();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function buscar(rolar = false) {
       const campo = document.getElementById('campo-busca');
       termoAtual = campo.value.trim().toLowerCase();
@@ -4672,12 +4761,12 @@
       if (distanciaAtualKm !== null) {
         const labelRota = modoCalculoRota === 'osrm' ? 'Rota pelas ruas (OSRM)' : 'Distância estimada';
         const tempoTxt = tempoEstimadoMin ? ` (~${tempoEstimadoMin} min de trajeto)` : '';
-        document.getElementById('frete-dist-label').textContent = distanciaAtualKm.toFixed(1).replace('.', ',') + ' km';
-        document.getElementById('zona-info').innerHTML = `📍 ${labelRota} saindo do ${pontoOrigemAtual.bairroPublico}: <b>${distanciaAtualKm.toFixed(1).replace('.', ',')} km</b>${tempoTxt}<br>Frete base: <b>${fmt(freteCalculadoBase)}</b> (R$ 8,00 até 3 km + R$ 1,50/km extra) • Grátis a partir de R$ 300,00`;
+        document.getElementById('frete-dist-label').textContent = frete === 0 ? 'Frete Grátis' : 'Entrega local';
+        document.getElementById('zona-info').innerHTML = `🚚 Entrega rápida em Blumenau, Indaial e Timbó • Valor: <b>${frete === 0 ? 'GRÁTIS' : fmt(frete)}</b><br><small>Frete grátis para pedidos a partir de R$ 300,00. Combinamos o horário de entrega pelo WhatsApp.</small>`;
       } else {
         pontoOrigemAtual = definirPontoSaidaCarrinho(null);
-        document.getElementById('frete-dist-label').textContent = 'CEP não informado';
-        document.getElementById('zona-info').innerHTML = `📍 Entregas em Blumenau, Indaial e Timbó (base prevista: ${pontoOrigemAtual.bairroPublico}).`;
+        document.getElementById('frete-dist-label').textContent = 'Informe o CEP';
+        document.getElementById('zona-info').innerHTML = `🚚 Entregas rápidas em Blumenau, Indaial e Timbó • <b>Frete grátis acima de R$ 300,00</b>.`;
       }
       if (frete === 0) {
         document.getElementById('aviso-frete').textContent = '🎉 Você ganhou Frete Grátis (pedido a partir de R$ 300,00)!';
@@ -4689,6 +4778,20 @@
       if (window.registrarEventoMC) registrarEventoMC('add_carrinho', nome);
       const pid = produtoId || produtoIdDeNome(nome);
       const qtdAdd = Math.max(1, Number(quantidade) || 1);
+      const prod = findProduto(pid);
+      if (prod && prod.estoque !== null) {
+        if (prod.estoque <= 0) {
+          alert('Este produto está esgotado no momento.');
+          return false;
+        }
+        const qtdNoCarrinho = carrinhoItens
+          .filter(c => (c.produtoId !== undefined && c.produtoId !== null && String(c.produtoId) === String(prod.id)) || (!c.produtoId && (c.nome === prod.nome || c.nome.startsWith(prod.nome + ' - '))))
+          .reduce((s, c) => s + (Number(c.qtd) || 0), 0);
+        if (qtdNoCarrinho + qtdAdd > prod.estoque) {
+          alert(`Temos apenas ${prod.estoque} unidade(s) disponíveis em estoque deste produto.`);
+          return false;
+        }
+      }
       const achado = carrinhoItens.find(p => p.nome === nome);
       if (achado) { achado.qtd += qtdAdd; if (pid) achado.produtoId = pid; }
       else carrinhoItens.push({ nome, foto, preco, precoTexto, qtd: qtdAdd, produtoId: pid });
@@ -4731,7 +4834,25 @@
       if (carrinhoItens.length === 0) { lista.innerHTML = ''; vazio.style.display = 'block'; totalBox.style.display = 'none'; btnPag.style.display = 'none'; return; }
       vazio.style.display = 'none'; totalBox.style.display = 'flex'; btnPag.style.display = 'block';
       lista.innerHTML = carrinhoItens.map((p, i) => `<div class="fav-item"><div class="fav-foto">${midiaHTML(p.foto)}</div><div class="fav-item-info"><b>${escHTMLStore(p.nome)}</b><span>${fmt(p.preco * p.qtd)} • ${escHTMLStore(p.precoTexto)} cada</span><div class="cart-qtd"><button data-cart-menos="${i}">−</button><b>${p.qtd}</b><button data-cart-mais="${i}">+</button><button class="btn-fav-remover" data-cart-remover="${i}">Remover ✕</button></div></div></div>`).join('');
-      lista.querySelectorAll('[data-cart-mais]').forEach(b => b.addEventListener('click', () => { carrinhoItens[parseInt(b.dataset.cartMais, 10)].qtd++; atualizarBadgeCarrinho(); atualizarCarrinho(); }));
+      lista.querySelectorAll('[data-cart-mais]').forEach(b => b.addEventListener('click', () => {
+        const it = carrinhoItens[parseInt(b.dataset.cartMais, 10)];
+        if (!it) return;
+        const prod = findProduto(it.produtoId || produtoIdDeNome(it.nome));
+        if (prod && prod.estoque !== null) {
+          const qtdTotalProd = carrinhoItens
+            .filter(c => (c.produtoId !== undefined && c.produtoId !== null && String(c.produtoId) === String(prod.id)) || (!c.produtoId && (c.nome === prod.nome || c.nome.startsWith(prod.nome + ' - '))))
+            .reduce((s, c) => s + (Number(c.qtd) || 0), 0);
+          if (qtdTotalProd >= prod.estoque) {
+            alert(`Limite de estoque atingido (${prod.estoque} unidade(s) disponíveis).`);
+            return;
+          }
+        }
+        it.qtd++;
+        atualizarBadgeCarrinho();
+        atualizarCarrinho();
+        renderGrid();
+        aplicarFiltros();
+      }));
       lista.querySelectorAll('[data-cart-menos]').forEach(b => b.addEventListener('click', () => { const idx = parseInt(b.dataset.cartMenos, 10); const it = carrinhoItens[idx]; if (!it) return; it.qtd--; if (it.qtd <= 0) carrinhoItens.splice(idx, 1); atualizarBadgeCarrinho(); atualizarCarrinho(); renderGrid(); aplicarFiltros(); }));
       lista.querySelectorAll('[data-cart-remover]').forEach(b => b.addEventListener('click', () => { carrinhoItens.splice(parseInt(b.dataset.cartRemover, 10), 1); atualizarBadgeCarrinho(); atualizarCarrinho(); renderGrid(); aplicarFiltros(); }));
     }
@@ -5043,7 +5164,7 @@
       const cidade = document.getElementById('ent-cidade').value.trim();
       const ref = document.getElementById('ent-ref').value.trim();
       const pet = document.getElementById('ent-pet').value.trim();
-      const num = 'MC' + String(Date.now()).slice(-4) + Math.floor(10 + Math.random() * 90);
+      const num = 'MC' + String(Date.now()).slice(-6) + Math.floor(10 + Math.random() * 90);
       const sub = calcTotal();
       const frete = calcFrete();
       const total = sub + frete;
